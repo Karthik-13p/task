@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Helping Hands</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* Paste the CSS from index.html here */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    
+    :root {
+        --indigo-700: #4338ca;
+        --indigo-600: #4f46e5;
+        --indigo-50: #eef2ff;
+        --indigo-100: #e0e7ff;
+        --indigo-800: #3730a3;
+        --gray-100: #f3f4f6;
+        --gray-800: #1f2937;
+        --gray-600: #4b5563;
+        --gray-700: #374151;
+        --red-500: #ef4444;
+        --green-600: #16a34a;
+        --white: #ffffff;
+    }
+    
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--gray-100);
+        color: var(--gray-800);
+    }
+    
+    .min-h-screen {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .font-sans {
+        font-family: 'Inter', sans-serif;
+    }
+    
+    .text-gray-800 { color: var(--gray-800); }
+    .text-indigo-700 { color: var(--indigo-700); }
+    .text-indigo-600 { color: var(--indigo-600); }
+    .text-indigo-800 { color: var(--indigo-800); }
+    .text-gray-600 { color: var(--gray-600); }
+    .text-gray-700 { color: var(--gray-700); }
+    .text-white { color: var(--white); }
+    .text-indigo-300 { color: #a5b4fc; }
+    .text-indigo-500 { color: #6366f1; }
+    .text-green-600 { color: var(--green-600); }
+    .text-red-500 { color: var(--red-500); }
+    
+    .bg-gray-100 { background-color: var(--gray-100); }
+    .bg-white { background-color: var(--white); }
+    .bg-indigo-600 { background-color: var(--indigo-600); }
+    .bg-indigo-50 { background-color: var(--indigo-50); }
+    .bg-indigo-100 { background-color: var(--indigo-100); }
+    .bg-indigo-700 { background-color: var(--indigo-700); }
+    .bg-gray-800 { background-color: var(--gray-800); }
+    .bg-gray-200 { background-color: #e5e7eb; }
+
+    .shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+    
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-8 { padding: 2rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .px-8 { padding-left: 2rem; padding-right: 2rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .mb-12 { margin-bottom: 3rem; }
+    .mt-auto { margin-top: auto; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mt-8 { margin-top: 2rem; }
+    
+    .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+    .space-x-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
+    .space-x-8 > :not([hidden]) ~ :not([hidden]) { margin-left: 2rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .h-32 { height: 8rem; }
+    .h-[400px] { height: 400px; }
+    .object-cover { object-fit: cover; }
+
+    .sticky { position: sticky; }
+    .top-0 { top: 0; }
+    .z-50 { z-index: 50; }
+    .z-0 { z-index: 0; }
+    .z-10 { z-index: 10; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .overflow-hidden { overflow: hidden; }
+
+    .container {
+        width: 100%;
+        margin-right: auto;
+        margin-left: auto;
+        max-width: 1280px; /* Equivalent to container-xl in some configs */
+    }
+
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .justify-between { justify-content: space-between; }
+    .items-center { align-items: center; }
+    .text-center { text-align: center; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .gap-8 { gap: 2rem; }
+    .leading-relaxed { line-height: 1.625; }
+
+    .font-bold { font-weight: 700; }
+    .font-medium { font-weight: 500; }
+    .font-extrabold { font-weight: 800; }
+
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-5xl { font-size: 3rem; line-height: 1; }
+
+    /* Custom styles for hover/transition effects */
+    a, button {
+        transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+        transition-duration: 300ms;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hover\:text-indigo-900:hover { color: #312e81; }
+    .hover\:text-indigo-700:hover { color: var(--indigo-700); }
+    .hover\:bg-gray-200:hover { background-color: var(--gray-200); }
+    .hover\:bg-indigo-700:hover { background-color: var(--indigo-700); }
+    .hover\:bg-indigo-800:hover { background-color: var(--indigo-800); }
+    .hover\:text-indigo-500:hover { color: var(--indigo-500); }
+    .hover\:scale-105:hover { transform: scale(1.05); }
+
+    /* Placeholder styles for dynamic content */
+    .hero-image {
+        background-image: url('https://i.pinimg.com/736x/4d/dd/cf/4dddcfc826925d62934cefdb6e331fd4.jpg');
+        background-size: cover;
+        background-position: center;
+        transition: background-image 1000ms ease-in-out;
+    }
+
+    /* Custom styles for the Our Vision section */
+    .our-vision-container {
+        display: flex;
+        flex-direction: column; /* Stacked by default on mobile */
+        align-items: center;
+        margin-bottom: 2rem;
+        gap: 1.5rem;
+    }
+    
+    @media (min-width: 768px) {
+        .our-vision-container {
+            flex-direction: row-reverse; /* Image to the right on desktop */
+            gap: 2rem;
+        }
+
+        .our-vision-container .image-half,
+        .our-vision-container .content-half {
+            flex-basis: 50%;
+            width: 50%;
+        }
+    }
+    
+    /* Responsive styles */
+    @media (min-width: 768px) {
+        .md\:p-10 { padding: 2.5rem; }
+        .md\:p-12 { padding: 3rem; }
+        .md\:space-x-8 > :not([hidden]) ~ :not([hidden]) { margin-left: 2rem; }
+        .md\:mb-0 { margin-bottom: 0; }
+        .md\:text-5xl { font-size: 3rem; line-height: 1; }
+        .md\:flex-row { flex-direction: row; }
+        .md\:h-[500px] { height: 500px; }
+        .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .md\:w-1\/2 { width: 50%; }
+        .md\:space-x-reverse > :not([hidden]) ~ :not([hidden]) { margin-right: 2rem; margin-left: 0; }
+    }
+    @media (min-width: 1024px) {
+        .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-100 font-sans text-gray-800">
+
+  <nav class="bg-white shadow-md p-4 sticky top-0 z-50">
+    <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+      <h1 class="text-3xl font-bold text-indigo-700 mb-2 md:mb-0">
+        <a href="index.html" class="hover:text-indigo-900 transition-colors duration-300">
+          Community First Foundation
+        </a>
+      </h1>
+      <ul class="flex space-x-4 md:space-x-8 text-lg">
+        <li>
+          <a href="index.html" class="font-medium text-gray-600 hover:text-indigo-700 transition-colors duration-300">
+            Home
+          </a>
+        </li>
+        <li>
+          <a href="volunteer.html" class="font-medium text-gray-600 hover:text-indigo-700 transition-colors duration-300">
+            Volunteer
+          </a>
+        </li>
+        <li>
+          <a href="about.html" class="font-medium text-indigo-700 border-b-2 border-indigo-700 hover:text-indigo-700 transition-colors duration-300">
+            About Us
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="py-8">
+    <div class="container mx-auto px-4 py-8">
+      <section class="bg-white rounded-xl shadow-lg p-8 md:p-10 mb-12">
+        <h2 class="text-3xl font-bold text-indigo-700 text-center mb-8">About Helping Hands NGO</h2>
+        <div class="mb-8 flex flex-col md:flex-row items-center md:space-x-8">
+          <div class="md:w-1/2 mb-6 md:mb-0">
+            <img src="https://i.pinimg.com/736x/4d/dd/cf/4dddcfc826925d62934cefdb6e331fd4.jpg" alt="People working together" class="w-full h-auto rounded-lg shadow-md">
+          </div>
+          <div class="md:w-1/2">
+            <h3 class="text-2xl font-semibold text-indigo-600 mb-4">Our Story</h3>
+            <p class="text-lg leading-relaxed text-gray-700 mb-4">
+              Helping Hands was founded in 2010 by a group of passionate individuals who believed in the power of collective action to address pressing social and environmental challenges. Starting with small community initiatives, we quickly grew into a recognized organization, driven by the unwavering commitment of our volunteers and supporters.
+            </p>
+            <p class="text-lg leading-relaxed text-gray-700 mb-4">
+              Our journey began with a single mission: to provide educational resources to a small, underserved village. The success of that initial project, fueled by the dedication of our first volunteers, proved that small actions can lead to monumental change. Over the years, we've expanded our reach, touching lives across diverse communities through a variety of programs.
+            </p>
+            <p class="text-lg leading-relaxed text-gray-700">
+              Today, our work spans across multiple sectors, including health, sanitation, environmental conservation, and disaster relief. We are proud of our history and the incredible impact we have made, but we know there is still so much more to do. Our story is not just one of growth, but of the countless lives transformed and the hope we've helped to ignite.
+            </p>
+          </div>
+        </div>
+        
+        <div class="our-vision-container">
+          <div class="image-half mb-6 md:mb-0">
+            <img src="https://i.pinimg.com/736x/81/27/7d/81277d732fed9fd5524f80110ed9f93f.jpg" alt="Visionary landscape" class="w-full h-auto rounded-lg shadow-md">
+          </div>
+          <div class="content-half">
+            <h3 class="text-2xl font-semibold text-indigo-600 mb-4">Our Vision</h3>
+            <p class="text-lg leading-relaxed text-gray-700 mb-4">
+              We envision a world where every person has access to basic necessities, quality education, and healthcare, and where environmental sustainability is a shared responsibility. We strive for a future where communities are self-sufficient, resilient, and empowered to create their own positive change.
+            </p>
+            <p class="text-lg leading-relaxed text-gray-700 mb-4">
+              To achieve this, we are committed to forging strong partnerships with local communities, governments, and other non-profits. We believe that by working together, we can amplify our impact and build a more inclusive and equitable world. Our projects are designed to be scalable and replicable, ensuring that our model of sustainable development can be adapted to serve diverse populations and address unique local challenges.
+            </p>
+            <p class="text-lg leading-relaxed text-gray-700">
+              Our vision is to build a global community of empowered individuals who believe in the power of collective action. We work tirelessly to implement sustainable programs that not only address immediate needs but also foster long-term growth and resilience. We believe in a world where everyone has the opportunity to thrive, regardless of their circumstances, and we are committed to making that vision a reality, one community at a time.
+            </p>
+          </div>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-2xl font-semibold text-indigo-600 mb-4">Our Values</h3>
+          <ul class="list-disc list-inside text-lg leading-relaxed text-gray-700 space-y-2">
+            <li><span class="font-medium text-indigo-700">Compassion:</span> Acting with empathy and understanding towards all individuals.</li>
+            <li><span class="font-medium text-indigo-700">Integrity:</span> Upholding honesty, transparency, and ethical conduct in all our operations.</li>
+            <li><span class="font-medium text-indigo-700">Collaboration:</span> Working together with communities, partners, and volunteers to achieve shared goals.</li>
+            <li><span class="font-medium text-indigo-700">Impact:</span> Focusing on measurable and sustainable outcomes that create real change.</li>
+            <li><span class="font-medium text-indigo-700">Empowerment:</span> Enabling individuals and communities to take control of their own development.</li>
+          </ul>
+        </div>
+        <div class="mb-8 flex flex-col md:flex-row items-center md:space-x-8">
+          <div class="md:w-1/2 mb-6 md:mb-0">
+            <img src="https://i.pinimg.com/1200x/45/99/44/459944b6012c7c21fdbc90b77df95e94.jpg" alt="Diverse team members" class="w-full h-auto rounded-lg shadow-md">
+          </div>
+          <div class="md:w-1/2">
+            <h3 class="text-2xl font-semibold text-indigo-600 mb-4">Our Team</h3>
+            <p class="text-lg leading-relaxed text-gray-700 mb-4">
+              Our dedicated team comprises experienced professionals, passionate volunteers, and community leaders from diverse backgrounds. Each member brings unique skills and perspectives, united by a common goal: to serve and uplift. We believe in fostering a supportive and inclusive environment where everyone's contributions are valued.
+            </p>
+            <p class="text-lg font-medium text-indigo-700 mb-2">
+              The Helping Hands team is made up of diverse roles, all working together to make a difference:
+            </p>
+            <ul class="list-disc list-inside text-lg leading-relaxed text-gray-700 space-y-2">
+              <li>**Project Leaders:** Guiding our initiatives from concept to completion.</li>
+              <li>**Field Volunteers:** The heart of our operations, working directly with communities.</li>
+              <li>**Educators:** Developing and delivering our training and educational programs.</li>
+              <li>**Healthcare Workers:** Providing vital medical support and resources.</li>
+              <li>**Administrative Staff:** Ensuring the smooth and efficient operation of our organization.</li>
+            </ul>
+            <p class="text-lg leading-relaxed text-gray-700 mt-4">
+              This collaborative spirit allows us to tackle complex problems with innovative solutions and ensures that we remain connected to the communities we serve, making a lasting impact together.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-gray-800 text-white p-6 text-center mt-auto">
+    <div class="container mx-auto">
+      <p>&copy; 2025 Helping Hands NGO. All rights reserved.</p>
+      <p class="mt-2">
+        <a href="#" class="text-indigo-300 hover:text-indigo-500 transition-colors duration-300">Privacy Policy</a> |
+        <a href="#" class="text-indigo-300 hover:text-indigo-500 transition-colors duration-300 ml-2">Terms of Service</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

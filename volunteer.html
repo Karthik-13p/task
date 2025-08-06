@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer with Helping Hands</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(120deg, #e0e7ff 0%, #f3f4f6 100%);
+      color: #1f2937;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    .header {
+      background: linear-gradient(90deg, #4338ca 0%, #16a34a 100%);
+      color: #fff;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 32px 0 rgba(67,56,202,0.12);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+    .header p {
+      font-size: 1.25rem;
+      margin-bottom: 0;
+    }
+    .wave-divider {
+      display: block;
+      width: 100%;
+      height: 60px;
+      margin-bottom: -1px;
+    }
+    .volunteer-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    @media (min-width: 700px) {
+      .volunteer-cards {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+    .card {
+      background: rgba(255,255,255,0.85);
+      border-radius: 1.25rem;
+      box-shadow: 0 4px 16px rgba(67,56,202,0.10);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.04);
+      box-shadow: 0 8px 32px rgba(67,56,202,0.18);
+    }
+    .card img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      border: 3px solid #4338ca22;
+      background: #fff;
+    }
+    .card h3 {
+      font-size: 1.25rem;
+      color: #4338ca;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+    .card p {
+      font-size: 1rem;
+      color: #374151;
+    }
+    .form-section {
+      background: rgba(255,255,255,0.95);
+      border-radius: 1.25rem;
+      box-shadow: 0 4px 16px rgba(67,56,202,0.10);
+      padding: 2rem 1.5rem;
+      max-width: 600px;
+      margin: 0 auto 2.5rem auto;
+    }
+    .form-section h2 {
+      font-family: 'Pacifico', cursive;
+      color: #16a34a;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #4338ca;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e0e7ff;
+      border-radius: 0.75rem;
+      font-size: 1rem;
+      background: #f3f4f6;
+      transition: border 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border: 1.5px solid #4338ca;
+      outline: none;
+      background: #fff;
+    }
+    .gradient-btn {
+      background: linear-gradient(90deg, #4338ca 0%, #16a34a 100%);
+      color: #fff;
+      border: none;
+      border-radius: 9999px;
+      padding: 0.75rem 2.5rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 14px 0 rgba(67,56,202,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      margin: 0 auto;
+      display: block;
+    }
+    .gradient-btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 8px 24px 0 rgba(67,56,202,0.25);
+      background: linear-gradient(90deg, #16a34a 0%, #4338ca 100%);
+    }
+    .success-message {
+      background: #d1fae5;
+      color: #065f46;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      display: none;
+    }
+    footer {
+      background: #1f2937;
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem 0 1rem 0;
+      border-radius: 1.5rem 1.5rem 0 0;
+      margin-top: auto;
+    }
+    .footer-links a {
+      color: #a5b4fc;
+      margin: 0 0.5rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover {
+      color: #16a34a;
+    }
+    /* Navbar styles */
+    nav {
+      background: #fff;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-radius: 0 0 1.5rem 1.5rem;
+    }
+    nav h1 {
+      font-family: 'Pacifico', cursive;
+      color: #4338ca;
+      margin: 0;
+      font-size: 1.75rem;
+    }
+    nav a {
+      color: #4338ca;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #16a34a;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <nav class="bg-white shadow-md p-4 sticky top-0 z-50" style="border-radius: 0 0 1.5rem 1.5rem;">
+    <div class="container" style="max-width:1200px;display:flex;flex-direction:column;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+      <h1 class="text-3xl" style="font-family:'Pacifico',cursive;color:#4338ca;margin:0;">
+        <a href="index.html" style="text-decoration:none;color:inherit;transition:color 0.3s;">Helping Hands</a>
+      </h1>
+      <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+        <a href="index.html" style="color:#4338ca;font-weight:600;text-decoration:none;transition:color 0.2s;">Home</a>
+        <a href="about.html" style="color:#4338ca;font-weight:600;text-decoration:none;transition:color 0.2s;">About</a>
+        <a href="volunteer.html" style="color:#16a34a;font-weight:700;text-decoration:none;transition:color 0.2s;">Volunteer</a>
+        
+      </div>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="header">
+      <h1>Become a Volunteer</h1>
+      <p>Join Helping Hands and make a real difference in the world. Your time, skills, and passion can change lives!</p>
+    </div>
+    <svg class="wave-divider" viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#fff" fill-opacity="1" d="M0,32L48,37.3C96,43,192,53,288,58.7C384,64,480,64,576,58.7C672,53,768,43,864,32C960,21,1056,11,1152,10.7C1248,11,1344,21,1392,26.7L1440,32L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path>
+    </svg>
+    <div class="volunteer-cards">
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/3e/fb/de/3efbde4527b5db236f2a064ae60a0777.jpg" alt="Education Volunteer">
+        <h3>Education Volunteer</h3>
+        <p>Help teach children and adults, organize workshops, and support literacy programs in underserved communities.</p>
+      </div>
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/fa/e8/a4/fae8a45177ace004bf37023a8a7b634c.jpg" alt="Healthcare Volunteer">
+        <h3>Healthcare Volunteer</h3>
+        <p>Assist in health camps, raise awareness, and provide basic medical support to those in need.</p>
+      </div>
+      <div class="card">
+        <img src="https://i.pinimg.com/1200x/96/32/25/963225fb3ec4ccf54648edd453076db4.jpg" alt="Environment Volunteer">
+        <h3>Environment Volunteer</h3>
+        <p>Participate in tree plantation, clean-up drives, and promote sustainable practices for a greener planet.</p>
+      </div>
+    </div>
+    <div class="form-section">
+      <h2>Volunteer Registration</h2>
+      <div class="success-message" id="successMsg">Thank you for signing up! We will contact you soon.</div>
+      <form id="volunteerForm" autocomplete="off">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" required placeholder="Your Name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="interest">Area of Interest *</label>
+          <select id="interest" name="interest" required>
+            <option value="">Select an area</option>
+            <option value="education">Education</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="environment">Environment</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Why do you want to volunteer?</label>
+          <textarea id="message" name="message" rows="3" placeholder="Share your motivation..."></textarea>
+        </div>
+        <button type="submit" class="gradient-btn">Submit</button>
+      </form>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home</a> |
+      <a href="about.html">About Us</a> |
+      <a href="#">Contact</a>
+    </div>
+    <div style="margin-top: 0.5rem;">&copy; 2025 Helping Hands NGO. All rights reserved.</div>
+  </footer>
+  <script>
+    // Simple form handler for demo
+    document.getElementById('volunteerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('successMsg').style.display = 'block';
+      this.reset();
+      setTimeout(() => {
+        document.getElementById('successMsg').style.display = 'none';
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
